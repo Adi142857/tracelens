@@ -1,0 +1,10 @@
+services:
+  ai-engine:
+    build:
+      context: ../services/ai-engine
+    ports:
+      - "8000:8000"
+    environment:
+      AI_ENGINE_SECRET: ${AI_ENGINE_SECRET:-local-development-secret-change-me}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
